@@ -1,0 +1,36 @@
+# config/database_config.yaml.template
+# -----------------------------------------------------------------------------
+# Database Configuration Template
+# 
+# Instructions:
+# 1. Copy this file and rename it to "database_config.yaml" in the same folder.
+# 2. Fill in your actual local database credentials.
+# 3. Ensure "config/database_config.yaml" is added to your ".gitignore" file.
+# -----------------------------------------------------------------------------
+
+default: &default
+  dialect: "postgresql"
+  driver: "psycopg2"
+  host: "localhost"
+  port: 5432
+  database: "telco_churn_db"
+
+development:
+  <<: *default
+  username: "YOUR_DEV_DB_USER"
+  password: "YOUR_DEV_DB_PASSWORD"
+
+testing:
+  <<: *default
+  database: "telco_churn_test_db"
+  username: "YOUR_TEST_DB_USER"
+  password: "YOUR_TEST_DB_PASSWORD"
+
+production:
+  dialect: "postgresql"
+  driver: "psycopg2"
+  host: "YOUR_PRODUCTION_DB_HOST"
+  port: 5432
+  database: "telco_churn_production_db"
+  username: "YOUR_PROD_DB_USER"
+  password: "YOUR_PROD_DB_PASSWORD"
